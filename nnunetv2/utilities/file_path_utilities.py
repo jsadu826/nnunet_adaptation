@@ -1,5 +1,6 @@
 from multiprocessing import Pool
-from typing import Union, Tuple
+from typing import Tuple, Union
+
 import numpy as np
 from batchgenerators.utilities.file_and_folder_operations import *
 
@@ -9,7 +10,7 @@ from nnunetv2.utilities.dataset_name_id_conversion import maybe_convert_to_datas
 
 
 def convert_trainer_plans_config_to_identifier(trainer_name, plans_identifier, configuration):
-    return f'{trainer_name}__{plans_identifier}__{configuration}'
+    return f'{trainer_name}__{plans_identifier}__{configuration}' + (f'__{os.getenv('FOLDER_SUFFIX')}' if os.getenv('FOLDER_SUFFIX') else '')
 
 
 def convert_identifier_to_trainer_plans_config(identifier: str):
