@@ -72,8 +72,8 @@ def get_trainer_from_args(
     plans_file = join(preprocessed_dataset_folder_base, plans_identifier + ".json")
     plans = load_json(plans_file)
     dataset_json = load_json(join(preprocessed_dataset_folder_base, "dataset.json"))
-    if pretrained_from_scratch:
-        plans["plans_name"] = plans["plans_name"] + "__from_scratch"
+    # if pretrained_from_scratch:
+    #     plans["plans_name"] = plans["plans_name"] + "__from_scratch"
     if overwrite_ckpt_path is not None:
         plans["pretrain_info"]["checkpoint_path"] = overwrite_ckpt_path
     nnunet_trainer = nnunet_trainer(
