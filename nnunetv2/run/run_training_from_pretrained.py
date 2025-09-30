@@ -165,7 +165,7 @@ def train_pretrained(
 
         if val_with_best:
             nnunet_trainer.load_checkpoint(join(nnunet_trainer.output_folder, "checkpoint_best.pth"))
-        nnunet_trainer.perform_actual_validation(export_validation_probabilities)
+        # nnunet_trainer.perform_actual_validation(export_validation_probabilities)
 
 
 def train_pretrained_entrypoint():
